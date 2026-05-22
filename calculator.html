@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calc</title>
+    <style>
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #main{
+            height: 250px;
+            width: 200px;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: cadetblue;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            border-radius: 5px;
+            box-shadow: 3px 3px  8px rgb(72, 190,196 );
+        }
+        #main.hover{
+            box-shadow: 7px 7px 8px rgb(107, 219, 107);
+        }
+        #display{
+            grid-row: 1/span 2;
+            grid-column: 1/span 4;
+            font-weight: bold;
+        }
+        #clear{
+            background-color: rgb(236, 110, 110);
+            grid-column: 1/span 2;
+        }
+        #addition{
+            grid-row: 5/span 2;
+            grid-column: 4/span 1;
+            background-color: rgb(107, 219,107);
+        }
+        button{
+            border: none;
+            border-radius: 5px;
+           font-weight: bold;
+        }
+
+        input{
+            background-color: rgb(242, 240, 240);
+            border-radius: 5px;
+            text-align: center;
+        }
+        button.hover{
+            box-shadow: 5px 8px 5px rgb(215, 215, 215) ;
+        }
+        #backspace{
+            background-color: rgb(238, 96, 44)
+        }
+    </style>
+    
+</head>
+<body>
+    <div id="main">
+        <input id="display" type="text" disabled >
+        <button id="clear" onclick="cleartext()">Clear</button>
+        <button onclick="backspace()" id="backspace"><--</button>
+        <button id="equal" onclick="calculate()">=</button>
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('-')">-</button>
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')" >5</button>
+        <button onclick="append('6')">6</button> 
+        <button id="addition" onclick="append('+')">+ </button>
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2') ">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('.') "><b>.</b></button>
+        <button onclick="append('0')">0</button>
+        <button onclick="append('/')">/</button>
+        <button onclick="append('*')">*</button>
+</div>
+<script>
+
+
+        var display = document.getElementById("display");
+
+        function append(x)
+        {
+            display.value+=x;
+        }
+        function cleartext()
+        {
+            display.value=" ";
+        }
+        function backspace()
+        {
+            display.value=display.value.slice(0,-1); 
+        }
+        function calculate()
+        {
+            try{
+                display.value=eval(display.value);
+            }
+            catch{
+                display.value="error";
+            }
+        }
+    </script>
+</body>
+</html>
